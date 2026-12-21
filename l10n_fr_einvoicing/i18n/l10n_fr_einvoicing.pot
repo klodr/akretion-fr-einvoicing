@@ -1807,6 +1807,14 @@ msgid ""
 msgstr ""
 
 #. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_flow.py:0
+msgid ""
+"No In hand event created for invoice %(invoice)s ID %(invoice_id)s because its"
+" vendor has no SIREN"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_directory_line__state__inactive
 #: model_terms:ir.ui.view,arch_db:l10n_fr_einvoicing.fr_directory_line_search
 msgid "Inactive"
@@ -3551,6 +3559,16 @@ msgstr ""
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__fr_einvoicing_flow__invoice_format__ubl_pdf
 #: model:ir.model.fields.selection,name:l10n_fr_einvoicing.selection__res_company__fr_ctc_send_invoice_format__ubl_pdf
 msgid "UBL XML with embedded PDF file"
+msgstr ""
+
+#. module: l10n_fr_einvoicing
+#. odoo-python
+#: code:addons/l10n_fr_einvoicing/models/fr_einvoicing_event.py:0
+msgid ""
+"The event cannot be created on vendor bill '%(invoice)s' because its "
+"vendor '%(vendor)s' has no SIREN. The French rules for the life cycle "
+"messages require the SIREN of the vendor and the accredited platforms "
+"refuse them otherwise."
 msgstr ""
 
 #. module: l10n_fr_einvoicing

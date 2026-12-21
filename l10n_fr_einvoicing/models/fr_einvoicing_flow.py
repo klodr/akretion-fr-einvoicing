@@ -828,14 +828,22 @@ class FrEinvoicingFlow(models.Model):
                 if "updated_count" in result:
                     result["updated_count"] += 1
                 if self.company_id.fr_ctc_event_auto_send_in_hand:
-                    event = move._fr_ctc_create_simple_event("in_hand")
-                    msg = self.env._(
-                        "In hand event ID %(event_id)s successfully created"
-                        " for invoice %(invoice)s ID %(invoice_id)s",
-                        event_id=event.id,
-                        invoice=move.display_name,
-                        invoice_id=move.id,
-                    )
+                    if move._fr_ctc_lifecycle_event_allowed():
+                        event = move._fr_ctc_create_simple_event("in_hand")
+                        msg = self.env._(
+                            "In hand event ID %(event_id)s successfully created"
+                            " for invoice %(invoice)s ID %(invoice_id)s",
+                            event_id=event.id,
+                            invoice=move.display_name,
+                            invoice_id=move.id,
+                        )
+                    else:
+                        msg = self.env._(
+                            "No In hand event created for invoice %(invoice)s "
+                            "ID %(invoice_id)s because its vendor has no SIREN",
+                            invoice=move.display_name,
+                            invoice_id=move.id,
+                        )
                     log_obj._info_log(result, msg)
             else:
                 if backtrace_str:
