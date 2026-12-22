@@ -592,7 +592,19 @@ class AccountMove(models.Model):
         # in the schematron, they want to back account even on refunds,
         # so we don't filter the IF below on "out_invoice"
         if payment_text_code == "credit_transfer":
-            if hasattr(payment_method_line, "bank_account_link"):
+            bank_account = None
+            # The bank account selected on the customer invoice has priority
+            # (same logic as in l10n_fr_chorus_account): it is the one displayed
+            # to the customer, and it is the only one available when the
+            # payment method has a variable link to a bank account
+            # (account_payment_base_oca). On refunds, partner_bank_id is the bank
+            # account of the customer, so we don't use it.
+            if (
+                self.move_type == "out_invoice"
+                and self.partner_bank_id.partner_id == self.company_id.partner_id
+            ):
+                bank_account = self.partner_bank_id
+            elif hasattr(payment_method_line, "bank_account_link"):
                 # if account_payment_base_oca is installed
                 bank_account = (
                     payment_method_line.bank_account_link == "fixed"
